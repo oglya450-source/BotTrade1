@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Crypto Trading Bot</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="user-info">
+                <img id="user-avatar" src="" alt="Avatar" class="avatar">
+                <div class="user-details">
+                    <span id="user-name" class="username">Загрузка...</span>
+                    <span id="user-balance" class="balance">$0.00</span>
+                </div>
+            </div>
+            <button class="menu-btn" onclick="closeApp()">✕</button>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="dashboard">📊 Дашборд</button>
+            <button class="tab" data-tab="trade">💼 Торговля</button>
+            <button class="tab" data-tab="portfolio">📈 Портфель</button>
+            <button class="tab" data-tab="history">📋 История</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="card">
+                    <h3>💰 Общий баланс</h3>
+                    <div class="balance-amount" id="total-balance">$0.00</div>
+                    <div class="balance-change" id="balance-change">+0.0% за день</div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card small">
+                        <h4>📈 Активы</h4>
+                        <div class="value" id="assets-value">$0.00</div>
+                    </div>
+                    <div class="card small">
+                        <h4>💵 Деньги</h4>
+                        <div class="value" id="cash-value">$0.00</div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="executeTrade('buy')">
+                        <span>🛒</span>
+                        <span>Купить</span>
+                    </button>
+                    <button class="action-btn" onclick="executeTrade('sell')">
+                        <span>💰</span>
+                        <span>Продать</span>
+                    </button>
+                    <button class="action-btn" onclick="loadUserData()">
+                        <span>🔄</span>
+                        <span>Обновить</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trade Tab -->
+            <div id="trade" class="tab-content">
+                <div class="card">
+                    <h3>💼 Торговая пара</h3>
+                    <select class="select" id="trade-symbol">
+                        <option value="BTC/USDT">BTC/USDT</option>
+                        <option value="ETH/USDT">ETH/USDT</option>
+                        <option value="BNB/USDT">BNB/USDT</option>
+                    </select>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Сумма сделки</h3>
+                    <input type="number" placeholder="0.00" class="input" id="trade-amount">
+                    <div class="amount-buttons">
+                        <button class="amount-btn" onclick="setAmount(100)">100</button>
+                        <button class="amount-btn" onclick="setAmount(500)">500</button>
+                        <button class="amount-btn" onclick="setAmount(1000)">1000</button>
+                        <button class="amount-btn" onclick="setAmount(0.1)">0.1</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Действие</h3>
+                    <div class="trade-actions">
+                        <button class="trade-btn buy-btn" onclick="executeTrade('buy')">
+                            <span>🔼</span>
+                            <span>КУПИТЬ</span>
+                        </button>
+                        <button class="trade-btn sell-btn" onclick="executeTrade('sell')">
+                            <span>🔽</span>
+                            <span>ПРОДАТЬ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Tab -->
+            <div id="portfolio" class="tab-content">
+                <div class="card">
+                    <h3>📋 Ваш портфель</h3>
+                    <div class="asset-list" id="portfolio-assets">
+                        <div class="asset-item">
+                            <span>Загрузка данных...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history" class="tab-content">
+                <div class="card">
+                    <h3>📋 История сделок</h3>
+                    <div class="trade-list" id="trade-history">
+                        <div class="trade-item">
+                            <span>Загрузка истории...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Загрузка...</div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <span class="notification-icon">ℹ️</span>
+            <span class="notification-text"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
